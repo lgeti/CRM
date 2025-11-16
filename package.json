@@ -1,0 +1,23 @@
+{
+  "name": "todo-timesheets-app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.3.0",
+    "pinia": "^2.0.0",
+    "vue-router": "^4.0.0",
+    "vuetify": "^3.0.0",
+    "firebase": "^9.0.0"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0",
+    "typescript": "^5.0.0",
+    "@vitejs/plugin-vue": "^4.0.0",
+    "sass": "^1.0.0"
+  }
+}

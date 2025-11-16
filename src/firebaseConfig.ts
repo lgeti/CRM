@@ -1,0 +1,21 @@
+// Fill these values with your Firebase project config
+export const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT.appspot.com",
+  messagingSenderId: "",
+  appId: ""
+}
+
+// Example init (uncomment when firebase installed)
+/*
+import { initializeApp } from 'firebase/app'
+import { getFirestore } from 'firebase/firestore'
+
+export function initFirebase() {
+  const app = initializeApp(firebaseConfig)
+  const db = getFirestore(app)
+  return { app, db }
+}
+*/
