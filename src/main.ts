@@ -6,10 +6,19 @@ import TimerPage from './pages/TimerPage.vue'
 import TasksPage from './pages/TasksPage.vue'
 import TimesheetsPage from './pages/TimesheetsPage.vue'
 
-// Vuetify
+// Vuetify (explicit components/directives)
 import 'vuetify/styles'
 import { createVuetify } from 'vuetify'
-const vuetify = createVuetify()
+import * as components from 'vuetify/components'
+import * as directives from 'vuetify/directives'
+
+const vuetify = createVuetify({
+  components,
+  directives,
+  defaults: {
+    VBtn: { variant: 'contained' }
+  }
+})
 
 const pinia = createPinia()
 

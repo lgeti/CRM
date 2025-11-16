@@ -1,12 +1,11 @@
 <template>
   <v-list>
-    <v-list-item v-for="task in tasks" :key="task.id" @click="open(task)">
-      <v-list-item-content>
-        <v-list-item-title>{{ task.title }}</v-list-item-title>
-        <v-list-item-subtitle v-if="task.notes">{{ task.notes }}</v-list-item-subtitle>
-      </v-list-item-content>
+    <v-list-item v-for="task in tasks" :key="task.id" @click="open(task)" style="cursor:pointer">
+      <v-list-item-title>{{ task.title }}</v-list-item-title>
+      <v-list-item-subtitle v-if="task.notes">{{ task.notes }}</v-list-item-subtitle>
+      <v-spacer />
       <v-list-item-action>
-        <v-btn icon @click.stop="start(task)">Start</v-btn>
+        <v-btn size="small" @click.stop="start(task)">Start</v-btn>
       </v-list-item-action>
     </v-list-item>
   </v-list>

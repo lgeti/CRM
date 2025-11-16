@@ -18,6 +18,14 @@ cd C:\Coding\CRM
 npm install
 ```
 
+If you haven't already installed Vuetify and the icon font, run:
+
+```powershell
+npm install vuetify@^3.1 @mdi/font
+```
+
+Make sure your `package.json` includes `vuetify` and `@mdi/font` and re-run `npm install` if needed.
+
 2. Fill `src/firebaseConfig.ts` with your Firebase project credentials.
 
 3. Run the dev server
@@ -25,6 +33,10 @@ npm install
 ```powershell
 npm run dev
 ```
+
+If you see errors about missing Vuetify types or components, ensure `vuetify` and `@mdi/font` are installed and restart the dev server.
+
+Optional: Use the Firebase Emulator Suite for safe local testing of Firestore/Auth/Functions.
 
 Notes and next steps
 - This scaffold intentionally avoids writing to Firestore on every timer tick. The store records start locally and computes duration on stop. Implement one-shot Firestore writes for start and stop to stay within the Firebase Spark free tier.
