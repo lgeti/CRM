@@ -46,4 +46,38 @@ Notes and next steps
   - Implement Firestore writes + Cloud Function finalizeEntry stub
   - Scaffold a production build and hosting config for Firebase Hosting
 
+Firebase Emulator & testing (recommended)
+
+1) Install Firebase CLI (if you haven't):
+
+```powershell
+npm install -g firebase-tools
+```
+
+2) Initialize Firebase features (only once):
+
+```powershell
+npx firebase init
+```
+
+Choose Firestore and Functions and Emulators when prompted. For Functions choose JavaScript for the starter (we included a stub at `functions/index.js`).
+
+3) Start the emulators (in one terminal):
+
+```powershell
+npx firebase emulators:start --only firestore,auth,functions
+```
+
+4) Run the dev server (in another terminal):
+
+```powershell
+npm run dev
+```
+
+Now using the emulator, your app's start/stop calls will write to the local Firestore emulator and Functions will run locally. This avoids costs and is ideal for development.
+
+Troubleshooting
+- If Firestore writes appear to be no-ops, confirm you replaced `src/firebaseConfig.ts` with actual project values or are connected to the Emulator (when using emulators, the SDK picks up emulator settings if you call `connectFirestoreEmulator` — see below).
+- If you want me to wire emulator connection code (so the client automatically uses the emulator when a certain env var is set), say so and I'll add it.
+
 If you'd like me to continue, tell me which of those to do next.

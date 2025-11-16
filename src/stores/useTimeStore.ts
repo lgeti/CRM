@@ -1,12 +1,12 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-import { v4 as uuid } from 'uuid'
+import { writeStartEntry, writeStopEntry } from '../services/firestoreClient'
 
 export const useTimeStore = defineStore('time', () => {
   const runningEntry = ref<any | null>(null)
   const entries = ref<any[]>([])
 
-  function startNew(opts: { taskId?: string; note?: string; isBillable?: boolean } = {}) {
+  async function startNew(opts: { taskId?: string; note?: string; isBillable?: boolean } = {}) {
     const id = `e_${Date.now()}`
     const entry = {
       id,
@@ -18,28 +18,43 @@ export const useTimeStore = defineStore('time', () => {
       durationSeconds: null,
       description: opts.note || '',
       isBillable: !!opts.isBillable,
+      // createdAt will be set server-side when written to Firestore if available
       createdAt: new Date().toISOString()
     }
     runningEntry.value = entry
     entries.value.unshift(entry)
-    // TODO: persist to Firestore: write start event
+
+    // one-shot write to Firestore (start event)
+    try {
+      await writeStartEntry(entry)
+    } catch (err) {
+      console.error('Failed to write start entry', err)
+    }
+
     return entry
   }
 
-  function stopCurrent(opts: { note?: string; isBillable?: boolean } = {}) {
+  async function stopCurrent(opts: { note?: string; isBillable?: boolean } = {}) {
     if (!runningEntry.value) return null
-    const now = new Date().toISOString()
-    const start = new Date(runningEntry.value.start).getTime()
-    const durationSeconds = Math.max(0, Math.round((new Date(now).getTime() - start) / 1000))
-    runningEntry.value.end = now
+    const nowIso = new Date().toISOString()
+    const startMs = new Date(runningEntry.value.start).getTime()
+    const durationSeconds = Math.max(0, Math.round((new Date(nowIso).getTime() - startMs) / 1000))
+
+    runningEntry.value.end = nowIso
     runningEntry.value.durationSeconds = durationSeconds
     runningEntry.value.description = opts.note || runningEntry.value.description
     runningEntry.value.isBillable = typeof opts.isBillable === 'boolean' ? opts.isBillable : runningEntry.value.isBillable
 
-    // Update entries array (already points to object in array)
     const finished = runningEntry.value
     runningEntry.value = null
-    // TODO: persist stop event to Firestore or call finalize Cloud Function
+
+    // one-shot update to Firestore (stop/finalize)
+    try {
+      await writeStopEntry(finished.id, { end: finished.end, durationSeconds: finished.durationSeconds, description: finished.description, isBillable: finished.isBillable })
+    } catch (err) {
+      console.error('Failed to write stop entry', err)
+    }
+
     return finished
   }
 
